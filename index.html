@@ -303,9 +303,25 @@
         font-size: 1.6rem;
       }
 
+      .location-link {
+        text-decoration: none;
+        border-bottom: 2px solid rgba(28, 107, 72, 0.24);
+      }
+
+      .location-link:hover,
+      .coordinates-link:hover,
+      .maps-link:hover {
+        color: var(--accent);
+      }
+
       .coordinates {
         margin: 0;
         color: var(--muted);
+      }
+
+      .coordinates-link {
+        color: inherit;
+        text-decoration: none;
       }
 
       .explanation {
@@ -337,6 +353,21 @@
       .metrics dd {
         margin: 0;
         font-size: 0.98rem;
+      }
+
+      .card-actions {
+        margin: 16px 0 0;
+      }
+
+      .maps-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        text-decoration: none;
+        background: rgba(28, 107, 72, 0.08);
+        border: 1px solid rgba(28, 107, 72, 0.14);
       }
 
       .footer {
@@ -378,7 +409,7 @@
               It ranks places that resemble historic hatchery logic: reliable water, workable ground, road access, and hydrologic structure that looks buildable rather than theatrical.
             </p>
             <div class="hero-note">
-              <span class="badge">Generated 2026-03-09 03:08 UTC</span>
+              <span class="badge">Generated 2026-03-09 03:21 UTC</span>
               <span class="badge">Source: candidate_sites.csv</span>
               <span class="badge">Calibration anchors, not memory search</span>
             </div>
@@ -493,8 +524,8 @@
                 <p class="eyebrow">Genesee candidate 1</p>
                 <div class="score-pill">65</div>
               </div>
-              <h3>H3010</h3>
-              <p class="coordinates">43.11115, -78.14202</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=43.111147,-78.142021" target="_blank" rel="noreferrer">H3010</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=43.111147,-78.142021" target="_blank" rel="noreferrer">43.11115, -78.14202</a></p>
               <p class="explanation">strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>31.6 m</dd></div>
@@ -504,14 +535,15 @@
                 <div><dt>Wetlands</dt><dd>9.4%</dd></div>
                 <div><dt>Road name</dt><dd>Arnold Rd</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=43.111147,-78.142021" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Genesee" data-score="65" data-rank="2">
               <div class="card-head">
                 <p class="eyebrow">Genesee candidate 2</p>
                 <div class="score-pill">65</div>
               </div>
-              <h3>Oatka Crk</h3>
-              <p class="coordinates">43.01664, -77.96416</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=43.016639,-77.964155" target="_blank" rel="noreferrer">Oatka Crk</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=43.016639,-77.964155" target="_blank" rel="noreferrer">43.01664, -77.96416</a></p>
               <p class="explanation">strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>56.8 m</dd></div>
@@ -521,14 +553,15 @@
                 <div><dt>Wetlands</dt><dd>23.2%</dd></div>
                 <div><dt>Road name</dt><dd>Oatka Trl</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=43.016639,-77.964155" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Ontario" data-score="65" data-rank="1">
               <div class="card-head">
                 <p class="eyebrow">Ontario candidate 1</p>
                 <div class="score-pill">65</div>
               </div>
-              <h3>H3010</h3>
-              <p class="coordinates">42.93259, -76.99681</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=42.932594,-76.996806" target="_blank" rel="noreferrer">H3010</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=42.932594,-76.996806" target="_blank" rel="noreferrer">42.93259, -76.99681</a></p>
               <p class="explanation">strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>52.4 m</dd></div>
@@ -538,14 +571,15 @@
                 <div><dt>Wetlands</dt><dd>22.8%</dd></div>
                 <div><dt>Road name</dt><dd>1105045790085</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=42.932594,-76.996806" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Wayne" data-score="64" data-rank="1">
               <div class="card-head">
                 <p class="eyebrow">Wayne candidate 1</p>
                 <div class="score-pill">64</div>
               </div>
-              <h3>Blind Sodus Crk</h3>
-              <p class="coordinates">43.33087, -76.72504</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=43.330869,-76.725038" target="_blank" rel="noreferrer">Blind Sodus Crk</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=43.330869,-76.725038" target="_blank" rel="noreferrer">43.33087, -76.72504</a></p>
               <p class="explanation">strong water access, good road access, workable terrain, balanced floodplain adjacency</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>24.4 m</dd></div>
@@ -555,14 +589,15 @@
                 <div><dt>Wetlands</dt><dd>0.0%</dd></div>
                 <div><dt>Road name</dt><dd>Ingersoll Dr</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=43.330869,-76.725038" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Seneca" data-score="63" data-rank="1">
               <div class="card-head">
                 <p class="eyebrow">Seneca candidate 1</p>
                 <div class="score-pill">63</div>
               </div>
-              <h3>H3010</h3>
-              <p class="coordinates">42.96895, -76.83581</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=42.968953,-76.835807" target="_blank" rel="noreferrer">H3010</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=42.968953,-76.835807" target="_blank" rel="noreferrer">42.96895, -76.83581</a></p>
               <p class="explanation">strong water access, good road access, workable terrain</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>40.7 m</dd></div>
@@ -572,14 +607,15 @@
                 <div><dt>Wetlands</dt><dd>36.7%</dd></div>
                 <div><dt>Road name</dt><dd>New York State Thruway</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=42.968953,-76.835807" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Livingston" data-score="62" data-rank="1">
               <div class="card-head">
                 <p class="eyebrow">Livingston candidate 1</p>
                 <div class="score-pill">62</div>
               </div>
-              <h3>Honeoye Crk</h3>
-              <p class="coordinates">42.91101, -77.55956</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=42.911007,-77.559557" target="_blank" rel="noreferrer">Honeoye Crk</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=42.911007,-77.559557" target="_blank" rel="noreferrer">42.91101, -77.55956</a></p>
               <p class="explanation">strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>24.7 m</dd></div>
@@ -589,14 +625,15 @@
                 <div><dt>Wetlands</dt><dd>22.5%</dd></div>
                 <div><dt>Road name</dt><dd>Dussett Ln</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=42.911007,-77.559557" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Ontario" data-score="62" data-rank="2">
               <div class="card-head">
                 <p class="eyebrow">Ontario candidate 2</p>
                 <div class="score-pill">62</div>
               </div>
-              <h3>H3010</h3>
-              <p class="coordinates">42.81409, -77.14233</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=42.814093,-77.142333" target="_blank" rel="noreferrer">H3010</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=42.814093,-77.142333" target="_blank" rel="noreferrer">42.81409, -77.14233</a></p>
               <p class="explanation">strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>22.2 m</dd></div>
@@ -606,14 +643,15 @@
                 <div><dt>Wetlands</dt><dd>21.1%</dd></div>
                 <div><dt>Road name</dt><dd>Kearney Rd</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=42.814093,-77.142333" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Ontario" data-score="62" data-rank="3">
               <div class="card-head">
                 <p class="eyebrow">Ontario candidate 3</p>
                 <div class="score-pill">62</div>
               </div>
-              <h3>H3010</h3>
-              <p class="coordinates">42.87337, -77.20701</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=42.873372,-77.207012" target="_blank" rel="noreferrer">H3010</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=42.873372,-77.207012" target="_blank" rel="noreferrer">42.87337, -77.20701</a></p>
               <p class="explanation">strong water access, good road access, workable terrain</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>29.6 m</dd></div>
@@ -623,14 +661,15 @@
                 <div><dt>Wetlands</dt><dd>0.4%</dd></div>
                 <div><dt>Road name</dt><dd>1102154891199</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=42.873372,-77.207012" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Steuben" data-score="62" data-rank="1">
               <div class="card-head">
                 <p class="eyebrow">Steuben candidate 1</p>
                 <div class="score-pill">62</div>
               </div>
-              <h3>H3010</h3>
-              <p class="coordinates">42.57290, -77.55550</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=42.572905,-77.555502" target="_blank" rel="noreferrer">H3010</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=42.572905,-77.555502" target="_blank" rel="noreferrer">42.57290, -77.55550</a></p>
               <p class="explanation">strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>23.5 m</dd></div>
@@ -640,14 +679,15 @@
                 <div><dt>Wetlands</dt><dd>4.8%</dd></div>
                 <div><dt>Road name</dt><dd>State Rte 21</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=42.572905,-77.555502" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Steuben" data-score="62" data-rank="2">
               <div class="card-head">
                 <p class="eyebrow">Steuben candidate 2</p>
                 <div class="score-pill">62</div>
               </div>
-              <h3>H2030</h3>
-              <p class="coordinates">42.16673, -77.23211</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=42.166733,-77.232108" target="_blank" rel="noreferrer">H2030</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=42.166733,-77.232108" target="_blank" rel="noreferrer">42.16673, -77.23211</a></p>
               <p class="explanation">strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>34.5 m</dd></div>
@@ -657,14 +697,15 @@
                 <div><dt>Wetlands</dt><dd>9.7%</dd></div>
                 <div><dt>Road name</dt><dd>Hwy 4</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=42.166733,-77.232108" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Wayne" data-score="62" data-rank="2">
               <div class="card-head">
                 <p class="eyebrow">Wayne candidate 2</p>
                 <div class="score-pill">62</div>
               </div>
-              <h3>Salmon Crk</h3>
-              <p class="coordinates">43.20135, -77.24247</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=43.201350,-77.242468" target="_blank" rel="noreferrer">Salmon Crk</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=43.201350,-77.242468" target="_blank" rel="noreferrer">43.20135, -77.24247</a></p>
               <p class="explanation">strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>54.5 m</dd></div>
@@ -674,14 +715,15 @@
                 <div><dt>Wetlands</dt><dd>15.4%</dd></div>
                 <div><dt>Road name</dt><dd>Pease Rd</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=43.201350,-77.242468" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Genesee" data-score="61" data-rank="3">
               <div class="card-head">
                 <p class="eyebrow">Genesee candidate 3</p>
                 <div class="score-pill">61</div>
               </div>
-              <h3>Oak Orchard Crk</h3>
-              <p class="coordinates">43.12295, -78.31989</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=43.122950,-78.319888" target="_blank" rel="noreferrer">Oak Orchard Crk</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=43.122950,-78.319888" target="_blank" rel="noreferrer">43.12295, -78.31989</a></p>
               <p class="explanation">strong water access, good road access, workable terrain</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>40.9 m</dd></div>
@@ -691,14 +733,15 @@
                 <div><dt>Wetlands</dt><dd>97.6%</dd></div>
                 <div><dt>Road name</dt><dd>110471407549</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=43.122950,-78.319888" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Monroe" data-score="59" data-rank="1">
               <div class="card-head">
                 <p class="eyebrow">Monroe candidate 1</p>
                 <div class="score-pill">59</div>
               </div>
-              <h3>H2030</h3>
-              <p class="coordinates">43.09374, -77.78693</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=43.093735,-77.786931" target="_blank" rel="noreferrer">H2030</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=43.093735,-77.786931" target="_blank" rel="noreferrer">43.09374, -77.78693</a></p>
               <p class="explanation">strong water access, good road access, workable terrain</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>40.0 m</dd></div>
@@ -708,14 +751,15 @@
                 <div><dt>Wetlands</dt><dd>1.7%</dd></div>
                 <div><dt>Road name</dt><dd>State Rte 33A</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=43.093735,-77.786931" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Seneca" data-score="59" data-rank="2">
               <div class="card-head">
                 <p class="eyebrow">Seneca candidate 2</p>
                 <div class="score-pill">59</div>
               </div>
-              <h3>H3010</h3>
-              <p class="coordinates">42.57727, -76.70645</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=42.577268,-76.706450" target="_blank" rel="noreferrer">H3010</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=42.577268,-76.706450" target="_blank" rel="noreferrer">42.57727, -76.70645</a></p>
               <p class="explanation">strong water access, good road access, workable terrain</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>22.2 m</dd></div>
@@ -725,14 +769,15 @@
                 <div><dt>Wetlands</dt><dd>0.8%</dd></div>
                 <div><dt>Road name</dt><dd>Six Corners Rd</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=42.577268,-76.706450" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Steuben" data-score="59" data-rank="3">
               <div class="card-head">
                 <p class="eyebrow">Steuben candidate 3</p>
                 <div class="score-pill">59</div>
               </div>
-              <h3>Curtis Crk</h3>
-              <p class="coordinates">42.20268, -77.18360</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=42.202677,-77.183599" target="_blank" rel="noreferrer">Curtis Crk</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=42.202677,-77.183599" target="_blank" rel="noreferrer">42.20268, -77.18360</a></p>
               <p class="explanation">strong water access, good road access, workable terrain</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>21.2 m</dd></div>
@@ -742,14 +787,15 @@
                 <div><dt>Wetlands</dt><dd>1.5%</dd></div>
                 <div><dt>Road name</dt><dd>Curtis Hollow Rd</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=42.202677,-77.183599" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Steuben" data-score="59" data-rank="4">
               <div class="card-head">
                 <p class="eyebrow">Steuben candidate 4</p>
                 <div class="score-pill">59</div>
               </div>
-              <h3>H3010</h3>
-              <p class="coordinates">42.52526, -77.29679</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=42.525257,-77.296787" target="_blank" rel="noreferrer">H3010</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=42.525257,-77.296787" target="_blank" rel="noreferrer">42.52526, -77.29679</a></p>
               <p class="explanation">strong water access, good road access, workable terrain</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>23.2 m</dd></div>
@@ -759,14 +805,15 @@
                 <div><dt>Wetlands</dt><dd>0.6%</dd></div>
                 <div><dt>Road name</dt><dd>Cook School Rd</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=42.525257,-77.296787" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Yates" data-score="59" data-rank="1">
               <div class="card-head">
                 <p class="eyebrow">Yates candidate 1</p>
                 <div class="score-pill">59</div>
               </div>
-              <h3>H3010</h3>
-              <p class="coordinates">42.61446, -77.10837</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=42.614457,-77.108373" target="_blank" rel="noreferrer">H3010</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=42.614457,-77.108373" target="_blank" rel="noreferrer">42.61446, -77.10837</a></p>
               <p class="explanation">strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>32.3 m</dd></div>
@@ -776,14 +823,15 @@
                 <div><dt>Wetlands</dt><dd>2.9%</dd></div>
                 <div><dt>Road name</dt><dd>Kinneys Corners Rd</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=42.614457,-77.108373" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Livingston" data-score="57" data-rank="2">
               <div class="card-head">
                 <p class="eyebrow">Livingston candidate 2</p>
                 <div class="score-pill">57</div>
               </div>
-              <h3>Genesee Riv</h3>
-              <p class="coordinates">42.86362, -77.85061</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=42.863617,-77.850611" target="_blank" rel="noreferrer">Genesee Riv</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=42.863617,-77.850611" target="_blank" rel="noreferrer">42.86362, -77.85061</a></p>
               <p class="explanation">strong water access, good road access, hydrologic signal without extreme wetland coverage</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>36.3 m</dd></div>
@@ -793,14 +841,15 @@
                 <div><dt>Wetlands</dt><dd>13.2%</dd></div>
                 <div><dt>Road name</dt><dd>Genesee Valley Greenway</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=42.863617,-77.850611" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Ontario" data-score="57" data-rank="4">
               <div class="card-head">
                 <p class="eyebrow">Ontario candidate 4</p>
                 <div class="score-pill">57</div>
               </div>
-              <h3>H3010</h3>
-              <p class="coordinates">42.90891, -76.99681</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=42.908912,-76.996806" target="_blank" rel="noreferrer">H3010</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=42.908912,-76.996806" target="_blank" rel="noreferrer">42.90891, -76.99681</a></p>
               <p class="explanation">strong water access, good road access, hydrologic signal without extreme wetland coverage</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>29.6 m</dd></div>
@@ -810,14 +859,15 @@
                 <div><dt>Wetlands</dt><dd>3.1%</dd></div>
                 <div><dt>Road name</dt><dd>Carter Rd</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=42.908912,-76.996806" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Wayne" data-score="57" data-rank="3">
               <div class="card-head">
                 <p class="eyebrow">Wayne candidate 3</p>
                 <div class="score-pill">57</div>
               </div>
-              <h3>H3010</h3>
-              <p class="coordinates">43.18956, -77.08077</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=43.189562,-77.080771" target="_blank" rel="noreferrer">H3010</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=43.189562,-77.080771" target="_blank" rel="noreferrer">43.18956, -77.08077</a></p>
               <p class="explanation">strong water access, good road access, workable terrain</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>21.2 m</dd></div>
@@ -827,14 +877,15 @@
                 <div><dt>Wetlands</dt><dd>50.7%</dd></div>
                 <div><dt>Road name</dt><dd>Waterbury Rd</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=43.189562,-77.080771" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Seneca" data-score="56" data-rank="3">
               <div class="card-head">
                 <p class="eyebrow">Seneca candidate 3</p>
                 <div class="score-pill">56</div>
               </div>
-              <h3>Seneca Riv</h3>
-              <p class="coordinates">42.90977, -76.80347</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=42.909766,-76.803468" target="_blank" rel="noreferrer">Seneca Riv</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=42.909766,-76.803468" target="_blank" rel="noreferrer">42.90977, -76.80347</a></p>
               <p class="explanation">strong water access, good road access, workable terrain</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>23.8 m</dd></div>
@@ -844,14 +895,15 @@
                 <div><dt>Wetlands</dt><dd>0.4%</dd></div>
                 <div><dt>Road name</dt><dd>US Hwy 20</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=42.909766,-76.803468" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Livingston" data-score="54" data-rank="3">
               <div class="card-head">
                 <p class="eyebrow">Livingston candidate 3</p>
                 <div class="score-pill">54</div>
               </div>
-              <h3>H3010</h3>
-              <p class="coordinates">42.72123, -77.81827</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=42.721230,-77.818272" target="_blank" rel="noreferrer">H3010</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=42.721230,-77.818272" target="_blank" rel="noreferrer">42.72123, -77.81827</a></p>
               <p class="explanation">strong water access, good road access</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>21.8 m</dd></div>
@@ -861,14 +913,15 @@
                 <div><dt>Wetlands</dt><dd>0.0%</dd></div>
                 <div><dt>Road name</dt><dd>State Rte 63</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=42.721230,-77.818272" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Wayne" data-score="54" data-rank="4">
               <div class="card-head">
                 <p class="eyebrow">Wayne candidate 4</p>
                 <div class="score-pill">54</div>
               </div>
-              <h3>Erie Cnl</h3>
-              <p class="coordinates">43.05974, -76.98375</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=43.059743,-76.983753" target="_blank" rel="noreferrer">Erie Cnl</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=43.059743,-76.983753" target="_blank" rel="noreferrer">43.05974, -76.98375</a></p>
               <p class="explanation">strong water access, good road access</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>49.4 m</dd></div>
@@ -878,14 +931,15 @@
                 <div><dt>Wetlands</dt><dd>0.6%</dd></div>
                 <div><dt>Road name</dt><dd>Forgham St</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=43.059743,-76.983753" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Monroe" data-score="48" data-rank="2">
               <div class="card-head">
                 <p class="eyebrow">Monroe candidate 2</p>
                 <div class="score-pill">48</div>
               </div>
-              <h3>H3010</h3>
-              <p class="coordinates">43.04649, -77.47971</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=43.046486,-77.479707" target="_blank" rel="noreferrer">H3010</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=43.046486,-77.479707" target="_blank" rel="noreferrer">43.04649, -77.47971</a></p>
               <p class="explanation">strong water access, good road access</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>22.7 m</dd></div>
@@ -895,14 +949,15 @@
                 <div><dt>Wetlands</dt><dd>38.1%</dd></div>
                 <div><dt>Road name</dt><dd>Park Rd</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=43.046486,-77.479707" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Yates" data-score="47" data-rank="2">
               <div class="card-head">
                 <p class="eyebrow">Yates candidate 2</p>
                 <div class="score-pill">47</div>
               </div>
-              <h3>Keuka Lk</h3>
-              <p class="coordinates">42.62636, -77.09220</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=42.626356,-77.092204" target="_blank" rel="noreferrer">Keuka Lk</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=42.626356,-77.092204" target="_blank" rel="noreferrer">42.62636, -77.09220</a></p>
               <p class="explanation">strong water access, good road access</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>27.2 m</dd></div>
@@ -912,14 +967,15 @@
                 <div><dt>Wetlands</dt><dd>1.0%</dd></div>
                 <div><dt>Road name</dt><dd>W Lake Rd</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=42.626356,-77.092204" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
 <article class="candidate-card" data-county="Yates" data-score="47" data-rank="3">
               <div class="card-head">
                 <p class="eyebrow">Yates candidate 3</p>
                 <div class="score-pill">47</div>
               </div>
-              <h3>Big Strm</h3>
-              <p class="coordinates">42.50727, -76.96285</p>
+              <h3><a class="location-link" href="https://www.google.com/maps?q=42.507268,-76.962846" target="_blank" rel="noreferrer">Big Strm</a></h3>
+              <p class="coordinates"><a class="coordinates-link" href="https://www.google.com/maps?q=42.507268,-76.962846" target="_blank" rel="noreferrer">42.50727, -76.96285</a></p>
               <p class="explanation">strong water access, good road access, hydrologic signal without extreme wetland coverage</p>
               <dl class="metrics">
                 <div><dt>Water</dt><dd>44.6 m</dd></div>
@@ -929,6 +985,7 @@
                 <div><dt>Wetlands</dt><dd>2.0%</dd></div>
                 <div><dt>Road name</dt><dd>Dundee Glenora Rd</dd></div>
               </dl>
+              <p class="card-actions"><a class="maps-link" href="https://www.google.com/maps?q=42.507268,-76.962846" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
             </article>
           </div>
         </section>
@@ -963,14 +1020,15 @@
       function cardMarkup(row) {
         const floodplainPct = (row.floodplain_fraction * 100).toFixed(1);
         const wetlandPct = (row.wetland_fraction * 100).toFixed(1);
+        const mapsUrl = `https://www.google.com/maps?q=${row.latitude.toFixed(6)},${row.longitude.toFixed(6)}`;
         return `
           <article class="candidate-card" data-county="${row.county}" data-score="${row.land_fingerprint}">
             <div class="card-head">
               <p class="eyebrow">${row.county} candidate ${row.candidate_rank}</p>
               <div class="score-pill">${row.land_fingerprint}</div>
             </div>
-            <h3>${row.nearest_water_feature}</h3>
-            <p class="coordinates">${row.latitude.toFixed(5)}, ${row.longitude.toFixed(5)}</p>
+            <h3><a class="location-link" href="${mapsUrl}" target="_blank" rel="noreferrer">${row.nearest_water_feature}</a></h3>
+            <p class="coordinates"><a class="coordinates-link" href="${mapsUrl}" target="_blank" rel="noreferrer">${row.latitude.toFixed(5)}, ${row.longitude.toFixed(5)}</a></p>
             <p class="explanation">${row.explanation}</p>
             <dl class="metrics">
               <div><dt>Water</dt><dd>${row.water_distance_m.toFixed(1)} m</dd></div>
@@ -980,6 +1038,7 @@
               <div><dt>Wetlands</dt><dd>${wetlandPct}%</dd></div>
               <div><dt>Road name</dt><dd>${row.nearest_road_name}</dd></div>
             </dl>
+            <p class="card-actions"><a class="maps-link" href="${mapsUrl}" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
           </article>`;
       }
 
