@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Western New York Hatchery Land Shortlist</title>
+    <meta
+      name="description"
+      content="Static shortlist of hatchery-shaped land candidates across Western New York and the Finger Lakes."
+    />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+      :root {
+        --ink: #15261c;
+        --muted: #597064;
+        --paper: #f5f0e5;
+        --panel: rgba(252, 248, 239, 0.74);
+        --panel-strong: #fffaf1;
+        --line: rgba(21, 38, 28, 0.12);
+        --accent: #1c6b48;
+        --accent-soft: #bfd8c6;
+        --water: #5b88a5;
+        --soil: #b56d3b;
+        --shadow: 0 18px 60px rgba(30, 48, 37, 0.12);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(91, 136, 165, 0.18), transparent 28%),
+          radial-gradient(circle at top right, rgba(181, 109, 59, 0.16), transparent 26%),
+          linear-gradient(180deg, #f8f4ea 0%, #f0eadb 100%);
+      }
+
+      a { color: inherit; }
+      .shell {
+        width: min(1180px, calc(100vw - 32px));
+        margin: 0 auto;
+        padding: 24px 0 56px;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 28px;
+        background:
+          linear-gradient(135deg, rgba(255,255,255,0.7), rgba(255,255,255,0.42)),
+          linear-gradient(120deg, rgba(191,216,198,0.48), rgba(91,136,165,0.22));
+        box-shadow: var(--shadow);
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto -80px -120px auto;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        background: rgba(28,107,72,0.09);
+        filter: blur(10px);
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      h1, h2, h3 {
+        font-family: "Fraunces", Georgia, serif;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.7rem, 6vw, 5.8rem);
+        max-width: 10ch;
+      }
+
+      .hero-copy {
+        margin-top: 18px;
+        max-width: 62ch;
+        font-size: 1.05rem;
+        line-height: 1.62;
+        color: #24382d;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 22px;
+        align-items: end;
+      }
+
+      .hero-note {
+        margin-top: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .badge {
+        border: 1px solid var(--line);
+        background: rgba(255, 250, 241, 0.76);
+        padding: 10px 14px;
+        border-radius: 999px;
+        font-size: 0.9rem;
+      }
+
+      .panel-grid {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 18px;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+      }
+
+      .metric-panels {
+        grid-column: span 4;
+        padding: 18px;
+      }
+
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .metric {
+        padding: 14px;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.62);
+        border: 1px solid rgba(21,38,28,0.08);
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 2rem;
+        font-family: "Fraunces", Georgia, serif;
+      }
+
+      .map-panel {
+        grid-column: span 8;
+        padding: 18px;
+      }
+
+      .map-wrap {
+        margin-top: 10px;
+        border-radius: 20px;
+        overflow: hidden;
+        background:
+          linear-gradient(180deg, rgba(91,136,165,0.18), rgba(255,255,255,0.72)),
+          linear-gradient(90deg, rgba(28,107,72,0.08), transparent 35%);
+        border: 1px solid rgba(21,38,28,0.08);
+      }
+
+      .map-caption {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      svg { display: block; width: 100%; height: auto; }
+      .map-point {
+        fill: rgba(28, 107, 72, 0.82);
+        stroke: rgba(255,255,255,0.9);
+        stroke-width: 2;
+        opacity: 0;
+        transform-origin: center;
+        animation: pop-in 0.55s ease forwards;
+      }
+      .map-point:nth-child(odd) { fill: rgba(91, 136, 165, 0.88); }
+
+      @keyframes pop-in {
+        from { opacity: 0; transform: scale(0.5); }
+        to { opacity: 1; transform: scale(1); }
+      }
+
+      .stack {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 18px;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 18px;
+        align-self: start;
+        padding: 18px;
+      }
+
+      .filter-row {
+        display: grid;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      label {
+        display: block;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      select, input {
+        width: 100%;
+        border: 1px solid rgba(21,38,28,0.14);
+        border-radius: 14px;
+        background: rgba(255,255,255,0.82);
+        padding: 11px 12px;
+        font: inherit;
+        color: var(--ink);
+      }
+
+      .county-list {
+        list-style: none;
+        margin: 18px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+
+      .county-list li {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(255,255,255,0.58);
+        border: 1px solid rgba(21,38,28,0.08);
+      }
+
+      .content {
+        padding: 18px;
+      }
+
+      .toolbar {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: baseline;
+      }
+
+      .candidate-grid {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .candidate-card {
+        padding: 18px;
+        border-radius: 22px;
+        background: var(--panel-strong);
+        border: 1px solid rgba(21,38,28,0.08);
+        box-shadow: 0 10px 30px rgba(23, 42, 31, 0.08);
+      }
+
+      .card-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: start;
+      }
+
+      .score-pill {
+        min-width: 52px;
+        height: 52px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), #2b8e61);
+        color: white;
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 1.35rem;
+      }
+
+      .candidate-card h3 {
+        margin: 8px 0 6px;
+        font-size: 1.6rem;
+      }
+
+      .coordinates {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .explanation {
+        margin: 14px 0 0;
+        line-height: 1.55;
+      }
+
+      .metrics {
+        margin: 16px 0 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .metrics div {
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(191,216,198,0.24);
+      }
+
+      .metrics dt {
+        margin: 0 0 4px;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+      }
+
+      .metrics dd {
+        margin: 0;
+        font-size: 0.98rem;
+      }
+
+      .footer {
+        margin-top: 22px;
+        padding: 18px;
+      }
+
+      .footer p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      @media (max-width: 980px) {
+        .hero-grid, .stack, .panel-grid {
+          grid-template-columns: 1fr;
+        }
+        .metric-panels, .map-panel {
+          grid-column: auto;
+        }
+        .candidate-grid {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          position: static;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Fish Farm Discovery Road</p>
+            <h1>Western New York hatchery-shaped land shortlist</h1>
+            <p class="hero-copy">
+              This is a land-first static site built from the current pilot shortlist. It does not assume remembered hatcheries are the universe.
+              It ranks places that resemble historic hatchery logic: reliable water, workable ground, road access, and hydrologic structure that looks buildable rather than theatrical.
+            </p>
+            <div class="hero-note">
+              <span class="badge">Generated 2026-03-09 03:08 UTC</span>
+              <span class="badge">Source: candidate_sites.csv</span>
+              <span class="badge">Calibration anchors, not memory search</span>
+            </div>
+          </div>
+          <div class="panel metric-panels">
+            <p class="eyebrow">Snapshot</p>
+            <div class="metrics-grid">
+              <div class="metric"><span>Published candidates</span><strong>26</strong></div>
+              <div class="metric"><span>Counties represented</span><strong>8</strong></div>
+              <div class="metric"><span>Average score</span><strong>58.7</strong></div>
+              <div class="metric"><span>Best score</span><strong>65</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-grid">
+        <section class="panel map-panel">
+          <div class="map-caption">
+            <div>
+              <p class="eyebrow">Candidate field</p>
+              <h2>Spatial spread across the pilot region</h2>
+            </div>
+            <p>Higher-scoring points render larger. Use the filter panel to narrow the list below.</p>
+          </div>
+          <div class="map-wrap">
+            <svg viewBox="0 0 800 380" role="img" aria-label="Candidate map">
+              <defs>
+                <linearGradient id="map-bg" x1="0%" x2="100%" y1="0%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(91, 136, 165, 0.18)" />
+                  <stop offset="100%" stop-color="rgba(191, 216, 198, 0.28)" />
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="800" height="380" fill="url(#map-bg)"></rect>
+              <path d="M70 78 C156 38, 250 28, 352 62 S583 96, 738 72 L738 312 C620 337, 476 347, 344 327 S140 308, 70 294 Z"
+                    fill="rgba(255,255,255,0.26)" stroke="rgba(21,38,28,0.10)" stroke-width="2" />
+              <circle class="map-point" cx="119.4" cy="112.8" r="8.6" data-rank="1" data-county="Genesee" data-score="65" />
+<circle class="map-point" cx="198.7" cy="135.6" r="8.6" data-rank="2" data-county="Genesee" data-score="65" />
+<circle class="map-point" cx="630.4" cy="155.8" r="8.6" data-rank="1" data-county="Ontario" data-score="65" />
+<circle class="map-point" cx="751.7" cy="60.0" r="8.4" data-rank="1" data-county="Wayne" data-score="64" />
+<circle class="map-point" cx="702.3" cy="147.0" r="8.2" data-rank="1" data-county="Seneca" data-score="63" />
+<circle class="map-point" cx="379.3" cy="161.0" r="8.1" data-rank="1" data-county="Livingston" data-score="62" />
+<circle class="map-point" cx="565.5" cy="184.3" r="8.1" data-rank="2" data-county="Ontario" data-score="62" />
+<circle class="map-point" cx="536.6" cy="170.0" r="8.1" data-rank="3" data-county="Ontario" data-score="62" />
+<circle class="map-point" cx="381.1" cy="242.3" r="8.1" data-rank="1" data-county="Steuben" data-score="62" />
+<circle class="map-point" cx="525.4" cy="340.0" r="8.1" data-rank="2" data-county="Steuben" data-score="62" />
+<circle class="map-point" cx="520.8" cy="91.2" r="8.1" data-rank="2" data-county="Wayne" data-score="62" />
+<circle class="map-point" cx="40.0" cy="110.0" r="7.9" data-rank="3" data-county="Genesee" data-score="61" />
+<circle class="map-point" cx="277.8" cy="117.0" r="7.5" data-rank="1" data-county="Monroe" data-score="59" />
+<circle class="map-point" cx="760.0" cy="241.3" r="7.5" data-rank="2" data-county="Seneca" data-score="59" />
+<circle class="map-point" cx="547.1" cy="331.4" r="7.5" data-rank="3" data-county="Steuben" data-score="59" />
+<circle class="map-point" cx="496.6" cy="253.8" r="7.5" data-rank="4" data-county="Steuben" data-score="59" />
+<circle class="map-point" cx="580.6" cy="232.3" r="7.5" data-rank="1" data-county="Yates" data-score="59" />
+<circle class="map-point" cx="249.4" cy="172.4" r="7.2" data-rank="2" data-county="Livingston" data-score="57" />
+<circle class="map-point" cx="630.4" cy="161.5" r="7.2" data-rank="4" data-county="Ontario" data-score="57" />
+<circle class="map-point" cx="593.0" cy="94.0" r="7.2" data-rank="3" data-county="Wayne" data-score="57" />
+<circle class="map-point" cx="716.7" cy="161.3" r="7.0" data-rank="3" data-county="Seneca" data-score="56" />
+<circle class="map-point" cx="263.8" cy="206.6" r="6.6" data-rank="3" data-county="Livingston" data-score="54" />
+<circle class="map-point" cx="636.3" cy="125.2" r="6.6" data-rank="4" data-county="Wayne" data-score="54" />
+<circle class="map-point" cx="414.9" cy="128.4" r="5.5" data-rank="2" data-county="Monroe" data-score="48" />
+<circle class="map-point" cx="587.9" cy="229.5" r="5.4" data-rank="2" data-county="Yates" data-score="47" />
+<circle class="map-point" cx="645.6" cy="258.1" r="5.4" data-rank="3" data-county="Yates" data-score="47" />
+            </svg>
+          </div>
+        </section>
+      </section>
+
+      <section class="stack">
+        <aside class="panel sidebar">
+          <p class="eyebrow">Controls</p>
+          <h2>Filter the shortlist</h2>
+          <div class="filter-row">
+            <div>
+              <label for="county-filter">County</label>
+              <select id="county-filter">
+                <option value="all">All counties</option>
+              </select>
+            </div>
+            <div>
+              <label for="score-filter">Minimum score</label>
+              <input id="score-filter" type="range" min="45" max="70" step="1" value="45" />
+              <div id="score-readout" class="eyebrow" style="margin-top:6px;">45+</div>
+            </div>
+            <div>
+              <label for="search-filter">Road or water search</label>
+              <input id="search-filter" type="search" placeholder="Oatka, Salmon, Arnold..." />
+            </div>
+          </div>
+          <ul class="county-list">
+            <li><span>Ontario</span><strong>4</strong></li>
+<li><span>Steuben</span><strong>4</strong></li>
+<li><span>Wayne</span><strong>4</strong></li>
+<li><span>Genesee</span><strong>3</strong></li>
+<li><span>Livingston</span><strong>3</strong></li>
+<li><span>Seneca</span><strong>3</strong></li>
+<li><span>Yates</span><strong>3</strong></li>
+<li><span>Monroe</span><strong>2</strong></li>
+          </ul>
+        </aside>
+
+        <section class="panel content">
+          <div class="toolbar">
+            <div>
+              <p class="eyebrow">Method</p>
+              <h2>Shortlisted from land, then read as sites</h2>
+            </div>
+            <p id="result-count">26 candidates visible</p>
+          </div>
+          <div id="candidate-grid" class="candidate-grid">
+            <article class="candidate-card" data-county="Genesee" data-score="65" data-rank="1">
+              <div class="card-head">
+                <p class="eyebrow">Genesee candidate 1</p>
+                <div class="score-pill">65</div>
+              </div>
+              <h3>H3010</h3>
+              <p class="coordinates">43.11115, -78.14202</p>
+              <p class="explanation">strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>31.6 m</dd></div>
+                <div><dt>Road</dt><dd>31.9 m</dd></div>
+                <div><dt>Slope</dt><dd>2.742%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>9.4%</dd></div>
+                <div><dt>Road name</dt><dd>Arnold Rd</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Genesee" data-score="65" data-rank="2">
+              <div class="card-head">
+                <p class="eyebrow">Genesee candidate 2</p>
+                <div class="score-pill">65</div>
+              </div>
+              <h3>Oatka Crk</h3>
+              <p class="coordinates">43.01664, -77.96416</p>
+              <p class="explanation">strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>56.8 m</dd></div>
+                <div><dt>Road</dt><dd>22.7 m</dd></div>
+                <div><dt>Slope</dt><dd>1.617%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>23.2%</dd></div>
+                <div><dt>Road name</dt><dd>Oatka Trl</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Ontario" data-score="65" data-rank="1">
+              <div class="card-head">
+                <p class="eyebrow">Ontario candidate 1</p>
+                <div class="score-pill">65</div>
+              </div>
+              <h3>H3010</h3>
+              <p class="coordinates">42.93259, -76.99681</p>
+              <p class="explanation">strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>52.4 m</dd></div>
+                <div><dt>Road</dt><dd>24.5 m</dd></div>
+                <div><dt>Slope</dt><dd>0.000%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>22.8%</dd></div>
+                <div><dt>Road name</dt><dd>1105045790085</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Wayne" data-score="64" data-rank="1">
+              <div class="card-head">
+                <p class="eyebrow">Wayne candidate 1</p>
+                <div class="score-pill">64</div>
+              </div>
+              <h3>Blind Sodus Crk</h3>
+              <p class="coordinates">43.33087, -76.72504</p>
+              <p class="explanation">strong water access, good road access, workable terrain, balanced floodplain adjacency</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>24.4 m</dd></div>
+                <div><dt>Road</dt><dd>69.6 m</dd></div>
+                <div><dt>Slope</dt><dd>7.848%</dd></div>
+                <div><dt>Floodplain</dt><dd>5.4%</dd></div>
+                <div><dt>Wetlands</dt><dd>0.0%</dd></div>
+                <div><dt>Road name</dt><dd>Ingersoll Dr</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Seneca" data-score="63" data-rank="1">
+              <div class="card-head">
+                <p class="eyebrow">Seneca candidate 1</p>
+                <div class="score-pill">63</div>
+              </div>
+              <h3>H3010</h3>
+              <p class="coordinates">42.96895, -76.83581</p>
+              <p class="explanation">strong water access, good road access, workable terrain</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>40.7 m</dd></div>
+                <div><dt>Road</dt><dd>58.2 m</dd></div>
+                <div><dt>Slope</dt><dd>2.738%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>36.7%</dd></div>
+                <div><dt>Road name</dt><dd>New York State Thruway</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Livingston" data-score="62" data-rank="1">
+              <div class="card-head">
+                <p class="eyebrow">Livingston candidate 1</p>
+                <div class="score-pill">62</div>
+              </div>
+              <h3>Honeoye Crk</h3>
+              <p class="coordinates">42.91101, -77.55956</p>
+              <p class="explanation">strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>24.7 m</dd></div>
+                <div><dt>Road</dt><dd>49.8 m</dd></div>
+                <div><dt>Slope</dt><dd>5.473%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>22.5%</dd></div>
+                <div><dt>Road name</dt><dd>Dussett Ln</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Ontario" data-score="62" data-rank="2">
+              <div class="card-head">
+                <p class="eyebrow">Ontario candidate 2</p>
+                <div class="score-pill">62</div>
+              </div>
+              <h3>H3010</h3>
+              <p class="coordinates">42.81409, -77.14233</p>
+              <p class="explanation">strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>22.2 m</dd></div>
+                <div><dt>Road</dt><dd>67.1 m</dd></div>
+                <div><dt>Slope</dt><dd>3.234%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>21.1%</dd></div>
+                <div><dt>Road name</dt><dd>Kearney Rd</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Ontario" data-score="62" data-rank="3">
+              <div class="card-head">
+                <p class="eyebrow">Ontario candidate 3</p>
+                <div class="score-pill">62</div>
+              </div>
+              <h3>H3010</h3>
+              <p class="coordinates">42.87337, -77.20701</p>
+              <p class="explanation">strong water access, good road access, workable terrain</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>29.6 m</dd></div>
+                <div><dt>Road</dt><dd>69.6 m</dd></div>
+                <div><dt>Slope</dt><dd>2.735%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>0.4%</dd></div>
+                <div><dt>Road name</dt><dd>1102154891199</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Steuben" data-score="62" data-rank="1">
+              <div class="card-head">
+                <p class="eyebrow">Steuben candidate 1</p>
+                <div class="score-pill">62</div>
+              </div>
+              <h3>H3010</h3>
+              <p class="coordinates">42.57290, -77.55550</p>
+              <p class="explanation">strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>23.5 m</dd></div>
+                <div><dt>Road</dt><dd>30.2 m</dd></div>
+                <div><dt>Slope</dt><dd>3.234%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>4.8%</dd></div>
+                <div><dt>Road name</dt><dd>State Rte 21</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Steuben" data-score="62" data-rank="2">
+              <div class="card-head">
+                <p class="eyebrow">Steuben candidate 2</p>
+                <div class="score-pill">62</div>
+              </div>
+              <h3>H2030</h3>
+              <p class="coordinates">42.16673, -77.23211</p>
+              <p class="explanation">strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>34.5 m</dd></div>
+                <div><dt>Road</dt><dd>27.3 m</dd></div>
+                <div><dt>Slope</dt><dd>6.524%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>9.7%</dd></div>
+                <div><dt>Road name</dt><dd>Hwy 4</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Wayne" data-score="62" data-rank="2">
+              <div class="card-head">
+                <p class="eyebrow">Wayne candidate 2</p>
+                <div class="score-pill">62</div>
+              </div>
+              <h3>Salmon Crk</h3>
+              <p class="coordinates">43.20135, -77.24247</p>
+              <p class="explanation">strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>54.5 m</dd></div>
+                <div><dt>Road</dt><dd>20.7 m</dd></div>
+                <div><dt>Slope</dt><dd>3.234%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>15.4%</dd></div>
+                <div><dt>Road name</dt><dd>Pease Rd</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Genesee" data-score="61" data-rank="3">
+              <div class="card-head">
+                <p class="eyebrow">Genesee candidate 3</p>
+                <div class="score-pill">61</div>
+              </div>
+              <h3>Oak Orchard Crk</h3>
+              <p class="coordinates">43.12295, -78.31989</p>
+              <p class="explanation">strong water access, good road access, workable terrain</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>40.9 m</dd></div>
+                <div><dt>Road</dt><dd>58.5 m</dd></div>
+                <div><dt>Slope</dt><dd>0.000%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>97.6%</dd></div>
+                <div><dt>Road name</dt><dd>110471407549</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Monroe" data-score="59" data-rank="1">
+              <div class="card-head">
+                <p class="eyebrow">Monroe candidate 1</p>
+                <div class="score-pill">59</div>
+              </div>
+              <h3>H2030</h3>
+              <p class="coordinates">43.09374, -77.78693</p>
+              <p class="explanation">strong water access, good road access, workable terrain</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>40.0 m</dd></div>
+                <div><dt>Road</dt><dd>28.4 m</dd></div>
+                <div><dt>Slope</dt><dd>7.388%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>1.7%</dd></div>
+                <div><dt>Road name</dt><dd>State Rte 33A</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Seneca" data-score="59" data-rank="2">
+              <div class="card-head">
+                <p class="eyebrow">Seneca candidate 2</p>
+                <div class="score-pill">59</div>
+              </div>
+              <h3>H3010</h3>
+              <p class="coordinates">42.57727, -76.70645</p>
+              <p class="explanation">strong water access, good road access, workable terrain</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>22.2 m</dd></div>
+                <div><dt>Road</dt><dd>23.8 m</dd></div>
+                <div><dt>Slope</dt><dd>6.544%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>0.8%</dd></div>
+                <div><dt>Road name</dt><dd>Six Corners Rd</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Steuben" data-score="59" data-rank="3">
+              <div class="card-head">
+                <p class="eyebrow">Steuben candidate 3</p>
+                <div class="score-pill">59</div>
+              </div>
+              <h3>Curtis Crk</h3>
+              <p class="coordinates">42.20268, -77.18360</p>
+              <p class="explanation">strong water access, good road access, workable terrain</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>21.2 m</dd></div>
+                <div><dt>Road</dt><dd>69.4 m</dd></div>
+                <div><dt>Slope</dt><dd>6.548%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>1.5%</dd></div>
+                <div><dt>Road name</dt><dd>Curtis Hollow Rd</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Steuben" data-score="59" data-rank="4">
+              <div class="card-head">
+                <p class="eyebrow">Steuben candidate 4</p>
+                <div class="score-pill">59</div>
+              </div>
+              <h3>H3010</h3>
+              <p class="coordinates">42.52526, -77.29679</p>
+              <p class="explanation">strong water access, good road access, workable terrain</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>23.2 m</dd></div>
+                <div><dt>Road</dt><dd>36.1 m</dd></div>
+                <div><dt>Slope</dt><dd>6.830%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>0.6%</dd></div>
+                <div><dt>Road name</dt><dd>Cook School Rd</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Yates" data-score="59" data-rank="1">
+              <div class="card-head">
+                <p class="eyebrow">Yates candidate 1</p>
+                <div class="score-pill">59</div>
+              </div>
+              <h3>H3010</h3>
+              <p class="coordinates">42.61446, -77.10837</p>
+              <p class="explanation">strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>32.3 m</dd></div>
+                <div><dt>Road</dt><dd>49.0 m</dd></div>
+                <div><dt>Slope</dt><dd>4.682%</dd></div>
+                <div><dt>Floodplain</dt><dd>100.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>2.9%</dd></div>
+                <div><dt>Road name</dt><dd>Kinneys Corners Rd</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Livingston" data-score="57" data-rank="2">
+              <div class="card-head">
+                <p class="eyebrow">Livingston candidate 2</p>
+                <div class="score-pill">57</div>
+              </div>
+              <h3>Genesee Riv</h3>
+              <p class="coordinates">42.86362, -77.85061</p>
+              <p class="explanation">strong water access, good road access, hydrologic signal without extreme wetland coverage</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>36.3 m</dd></div>
+                <div><dt>Road</dt><dd>47.5 m</dd></div>
+                <div><dt>Slope</dt><dd>13.236%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>13.2%</dd></div>
+                <div><dt>Road name</dt><dd>Genesee Valley Greenway</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Ontario" data-score="57" data-rank="4">
+              <div class="card-head">
+                <p class="eyebrow">Ontario candidate 4</p>
+                <div class="score-pill">57</div>
+              </div>
+              <h3>H3010</h3>
+              <p class="coordinates">42.90891, -76.99681</p>
+              <p class="explanation">strong water access, good road access, hydrologic signal without extreme wetland coverage</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>29.6 m</dd></div>
+                <div><dt>Road</dt><dd>94.4 m</dd></div>
+                <div><dt>Slope</dt><dd>12.057%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>3.1%</dd></div>
+                <div><dt>Road name</dt><dd>Carter Rd</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Wayne" data-score="57" data-rank="3">
+              <div class="card-head">
+                <p class="eyebrow">Wayne candidate 3</p>
+                <div class="score-pill">57</div>
+              </div>
+              <h3>H3010</h3>
+              <p class="coordinates">43.18956, -77.08077</p>
+              <p class="explanation">strong water access, good road access, workable terrain</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>21.2 m</dd></div>
+                <div><dt>Road</dt><dd>117.6 m</dd></div>
+                <div><dt>Slope</dt><dd>3.921%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>50.7%</dd></div>
+                <div><dt>Road name</dt><dd>Waterbury Rd</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Seneca" data-score="56" data-rank="3">
+              <div class="card-head">
+                <p class="eyebrow">Seneca candidate 3</p>
+                <div class="score-pill">56</div>
+              </div>
+              <h3>Seneca Riv</h3>
+              <p class="coordinates">42.90977, -76.80347</p>
+              <p class="explanation">strong water access, good road access, workable terrain</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>23.8 m</dd></div>
+                <div><dt>Road</dt><dd>119.4 m</dd></div>
+                <div><dt>Slope</dt><dd>3.234%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>0.4%</dd></div>
+                <div><dt>Road name</dt><dd>US Hwy 20</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Livingston" data-score="54" data-rank="3">
+              <div class="card-head">
+                <p class="eyebrow">Livingston candidate 3</p>
+                <div class="score-pill">54</div>
+              </div>
+              <h3>H3010</h3>
+              <p class="coordinates">42.72123, -77.81827</p>
+              <p class="explanation">strong water access, good road access</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>21.8 m</dd></div>
+                <div><dt>Road</dt><dd>92.1 m</dd></div>
+                <div><dt>Slope</dt><dd>10.924%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>0.0%</dd></div>
+                <div><dt>Road name</dt><dd>State Rte 63</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Wayne" data-score="54" data-rank="4">
+              <div class="card-head">
+                <p class="eyebrow">Wayne candidate 4</p>
+                <div class="score-pill">54</div>
+              </div>
+              <h3>Erie Cnl</h3>
+              <p class="coordinates">43.05974, -76.98375</p>
+              <p class="explanation">strong water access, good road access</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>49.4 m</dd></div>
+                <div><dt>Road</dt><dd>37.7 m</dd></div>
+                <div><dt>Slope</dt><dd>14.540%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>0.6%</dd></div>
+                <div><dt>Road name</dt><dd>Forgham St</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Monroe" data-score="48" data-rank="2">
+              <div class="card-head">
+                <p class="eyebrow">Monroe candidate 2</p>
+                <div class="score-pill">48</div>
+              </div>
+              <h3>H3010</h3>
+              <p class="coordinates">43.04649, -77.47971</p>
+              <p class="explanation">strong water access, good road access</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>22.7 m</dd></div>
+                <div><dt>Road</dt><dd>73.4 m</dd></div>
+                <div><dt>Slope</dt><dd>28.389%</dd></div>
+                <div><dt>Floodplain</dt><dd>0.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>38.1%</dd></div>
+                <div><dt>Road name</dt><dd>Park Rd</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Yates" data-score="47" data-rank="2">
+              <div class="card-head">
+                <p class="eyebrow">Yates candidate 2</p>
+                <div class="score-pill">47</div>
+              </div>
+              <h3>Keuka Lk</h3>
+              <p class="coordinates">42.62636, -77.09220</p>
+              <p class="explanation">strong water access, good road access</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>27.2 m</dd></div>
+                <div><dt>Road</dt><dd>36.9 m</dd></div>
+                <div><dt>Slope</dt><dd>20.365%</dd></div>
+                <div><dt>Floodplain</dt><dd>100.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>1.0%</dd></div>
+                <div><dt>Road name</dt><dd>W Lake Rd</dd></div>
+              </dl>
+            </article>
+<article class="candidate-card" data-county="Yates" data-score="47" data-rank="3">
+              <div class="card-head">
+                <p class="eyebrow">Yates candidate 3</p>
+                <div class="score-pill">47</div>
+              </div>
+              <h3>Big Strm</h3>
+              <p class="coordinates">42.50727, -76.96285</p>
+              <p class="explanation">strong water access, good road access, hydrologic signal without extreme wetland coverage</p>
+              <dl class="metrics">
+                <div><dt>Water</dt><dd>44.6 m</dd></div>
+                <div><dt>Road</dt><dd>43.3 m</dd></div>
+                <div><dt>Slope</dt><dd>35.353%</dd></div>
+                <div><dt>Floodplain</dt><dd>100.0%</dd></div>
+                <div><dt>Wetlands</dt><dd>2.0%</dd></div>
+                <div><dt>Road name</dt><dd>Dundee Glenora Rd</dd></div>
+              </dl>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel footer">
+        <p>
+          Fingerprint inputs in this MVP: water distance, road distance, slope, floodplain balance, wetland balance.
+          Historical and active hatcheries are calibration anchors, not hard requirements. Next validation should happen in aerial imagery,
+          parcel boundaries, and local hydrology review before any stronger claim is made.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      const counties = ["Ontario", "Steuben", "Wayne", "Genesee", "Livingston", "Seneca", "Yates", "Monroe"];
+      const rows = [{"county": "Genesee", "candidate_rank": 1, "latitude": 43.111147, "longitude": -78.142021, "land_fingerprint": 65, "water_distance_m": 31.6, "road_distance_m": 31.9, "slope_pct": 2.742, "floodplain_fraction": 0.0, "wetland_fraction": 0.094, "nearest_water_feature": "H3010", "nearest_road_name": "Arnold Rd", "explanation": "strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage"}, {"county": "Genesee", "candidate_rank": 2, "latitude": 43.016639, "longitude": -77.964155, "land_fingerprint": 65, "water_distance_m": 56.8, "road_distance_m": 22.7, "slope_pct": 1.617, "floodplain_fraction": 0.0, "wetland_fraction": 0.2323, "nearest_water_feature": "Oatka Crk", "nearest_road_name": "Oatka Trl", "explanation": "strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage"}, {"county": "Ontario", "candidate_rank": 1, "latitude": 42.932594, "longitude": -76.996806, "land_fingerprint": 65, "water_distance_m": 52.4, "road_distance_m": 24.5, "slope_pct": 0.0, "floodplain_fraction": 0.0, "wetland_fraction": 0.2283, "nearest_water_feature": "H3010", "nearest_road_name": "1105045790085", "explanation": "strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage"}, {"county": "Wayne", "candidate_rank": 1, "latitude": 43.330869, "longitude": -76.725038, "land_fingerprint": 64, "water_distance_m": 24.4, "road_distance_m": 69.6, "slope_pct": 7.848, "floodplain_fraction": 0.0539, "wetland_fraction": 0.0, "nearest_water_feature": "Blind Sodus Crk", "nearest_road_name": "Ingersoll Dr", "explanation": "strong water access, good road access, workable terrain, balanced floodplain adjacency"}, {"county": "Seneca", "candidate_rank": 1, "latitude": 42.968953, "longitude": -76.835807, "land_fingerprint": 63, "water_distance_m": 40.7, "road_distance_m": 58.2, "slope_pct": 2.738, "floodplain_fraction": 0.0, "wetland_fraction": 0.3667, "nearest_water_feature": "H3010", "nearest_road_name": "New York State Thruway", "explanation": "strong water access, good road access, workable terrain"}, {"county": "Livingston", "candidate_rank": 1, "latitude": 42.911007, "longitude": -77.559557, "land_fingerprint": 62, "water_distance_m": 24.7, "road_distance_m": 49.8, "slope_pct": 5.473, "floodplain_fraction": 0.0, "wetland_fraction": 0.2252, "nearest_water_feature": "Honeoye Crk", "nearest_road_name": "Dussett Ln", "explanation": "strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage"}, {"county": "Ontario", "candidate_rank": 2, "latitude": 42.814093, "longitude": -77.142333, "land_fingerprint": 62, "water_distance_m": 22.2, "road_distance_m": 67.1, "slope_pct": 3.234, "floodplain_fraction": 0.0, "wetland_fraction": 0.2111, "nearest_water_feature": "H3010", "nearest_road_name": "Kearney Rd", "explanation": "strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage"}, {"county": "Ontario", "candidate_rank": 3, "latitude": 42.873372, "longitude": -77.207012, "land_fingerprint": 62, "water_distance_m": 29.6, "road_distance_m": 69.6, "slope_pct": 2.735, "floodplain_fraction": 0.0, "wetland_fraction": 0.0043, "nearest_water_feature": "H3010", "nearest_road_name": "1102154891199", "explanation": "strong water access, good road access, workable terrain"}, {"county": "Steuben", "candidate_rank": 1, "latitude": 42.572905, "longitude": -77.555502, "land_fingerprint": 62, "water_distance_m": 23.5, "road_distance_m": 30.2, "slope_pct": 3.234, "floodplain_fraction": 0.0, "wetland_fraction": 0.0482, "nearest_water_feature": "H3010", "nearest_road_name": "State Rte 21", "explanation": "strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage"}, {"county": "Steuben", "candidate_rank": 2, "latitude": 42.166733, "longitude": -77.232108, "land_fingerprint": 62, "water_distance_m": 34.5, "road_distance_m": 27.3, "slope_pct": 6.524, "floodplain_fraction": 0.0, "wetland_fraction": 0.0965, "nearest_water_feature": "H2030", "nearest_road_name": "Hwy 4", "explanation": "strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage"}, {"county": "Wayne", "candidate_rank": 2, "latitude": 43.20135, "longitude": -77.242468, "land_fingerprint": 62, "water_distance_m": 54.5, "road_distance_m": 20.7, "slope_pct": 3.234, "floodplain_fraction": 0.0, "wetland_fraction": 0.1545, "nearest_water_feature": "Salmon Crk", "nearest_road_name": "Pease Rd", "explanation": "strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage"}, {"county": "Genesee", "candidate_rank": 3, "latitude": 43.12295, "longitude": -78.319888, "land_fingerprint": 61, "water_distance_m": 40.9, "road_distance_m": 58.5, "slope_pct": 0.0, "floodplain_fraction": 0.0, "wetland_fraction": 0.9761, "nearest_water_feature": "Oak Orchard Crk", "nearest_road_name": "110471407549", "explanation": "strong water access, good road access, workable terrain"}, {"county": "Monroe", "candidate_rank": 1, "latitude": 43.093735, "longitude": -77.786931, "land_fingerprint": 59, "water_distance_m": 40.0, "road_distance_m": 28.4, "slope_pct": 7.388, "floodplain_fraction": 0.0, "wetland_fraction": 0.0174, "nearest_water_feature": "H2030", "nearest_road_name": "State Rte 33A", "explanation": "strong water access, good road access, workable terrain"}, {"county": "Seneca", "candidate_rank": 2, "latitude": 42.577268, "longitude": -76.70645, "land_fingerprint": 59, "water_distance_m": 22.2, "road_distance_m": 23.8, "slope_pct": 6.544, "floodplain_fraction": 0.0, "wetland_fraction": 0.0077, "nearest_water_feature": "H3010", "nearest_road_name": "Six Corners Rd", "explanation": "strong water access, good road access, workable terrain"}, {"county": "Steuben", "candidate_rank": 3, "latitude": 42.202677, "longitude": -77.183599, "land_fingerprint": 59, "water_distance_m": 21.2, "road_distance_m": 69.4, "slope_pct": 6.548, "floodplain_fraction": 0.0, "wetland_fraction": 0.0152, "nearest_water_feature": "Curtis Crk", "nearest_road_name": "Curtis Hollow Rd", "explanation": "strong water access, good road access, workable terrain"}, {"county": "Steuben", "candidate_rank": 4, "latitude": 42.525257, "longitude": -77.296787, "land_fingerprint": 59, "water_distance_m": 23.2, "road_distance_m": 36.1, "slope_pct": 6.83, "floodplain_fraction": 0.0, "wetland_fraction": 0.0064, "nearest_water_feature": "H3010", "nearest_road_name": "Cook School Rd", "explanation": "strong water access, good road access, workable terrain"}, {"county": "Yates", "candidate_rank": 1, "latitude": 42.614457, "longitude": -77.108373, "land_fingerprint": 59, "water_distance_m": 32.3, "road_distance_m": 49.0, "slope_pct": 4.682, "floodplain_fraction": 1.0, "wetland_fraction": 0.0287, "nearest_water_feature": "H3010", "nearest_road_name": "Kinneys Corners Rd", "explanation": "strong water access, good road access, workable terrain, hydrologic signal without extreme wetland coverage"}, {"county": "Livingston", "candidate_rank": 2, "latitude": 42.863617, "longitude": -77.850611, "land_fingerprint": 57, "water_distance_m": 36.3, "road_distance_m": 47.5, "slope_pct": 13.236, "floodplain_fraction": 0.0, "wetland_fraction": 0.1325, "nearest_water_feature": "Genesee Riv", "nearest_road_name": "Genesee Valley Greenway", "explanation": "strong water access, good road access, hydrologic signal without extreme wetland coverage"}, {"county": "Ontario", "candidate_rank": 4, "latitude": 42.908912, "longitude": -76.996806, "land_fingerprint": 57, "water_distance_m": 29.6, "road_distance_m": 94.4, "slope_pct": 12.057, "floodplain_fraction": 0.0, "wetland_fraction": 0.0308, "nearest_water_feature": "H3010", "nearest_road_name": "Carter Rd", "explanation": "strong water access, good road access, hydrologic signal without extreme wetland coverage"}, {"county": "Wayne", "candidate_rank": 3, "latitude": 43.189562, "longitude": -77.080771, "land_fingerprint": 57, "water_distance_m": 21.2, "road_distance_m": 117.6, "slope_pct": 3.921, "floodplain_fraction": 0.0, "wetland_fraction": 0.5074, "nearest_water_feature": "H3010", "nearest_road_name": "Waterbury Rd", "explanation": "strong water access, good road access, workable terrain"}, {"county": "Seneca", "candidate_rank": 3, "latitude": 42.909766, "longitude": -76.803468, "land_fingerprint": 56, "water_distance_m": 23.8, "road_distance_m": 119.4, "slope_pct": 3.234, "floodplain_fraction": 0.0, "wetland_fraction": 0.004, "nearest_water_feature": "Seneca Riv", "nearest_road_name": "US Hwy 20", "explanation": "strong water access, good road access, workable terrain"}, {"county": "Livingston", "candidate_rank": 3, "latitude": 42.72123, "longitude": -77.818272, "land_fingerprint": 54, "water_distance_m": 21.8, "road_distance_m": 92.1, "slope_pct": 10.924, "floodplain_fraction": 0.0, "wetland_fraction": 0.0, "nearest_water_feature": "H3010", "nearest_road_name": "State Rte 63", "explanation": "strong water access, good road access"}, {"county": "Wayne", "candidate_rank": 4, "latitude": 43.059743, "longitude": -76.983753, "land_fingerprint": 54, "water_distance_m": 49.4, "road_distance_m": 37.7, "slope_pct": 14.54, "floodplain_fraction": 0.0, "wetland_fraction": 0.0056, "nearest_water_feature": "Erie Cnl", "nearest_road_name": "Forgham St", "explanation": "strong water access, good road access"}, {"county": "Monroe", "candidate_rank": 2, "latitude": 43.046486, "longitude": -77.479707, "land_fingerprint": 48, "water_distance_m": 22.7, "road_distance_m": 73.4, "slope_pct": 28.389, "floodplain_fraction": 0.0, "wetland_fraction": 0.3806, "nearest_water_feature": "H3010", "nearest_road_name": "Park Rd", "explanation": "strong water access, good road access"}, {"county": "Yates", "candidate_rank": 2, "latitude": 42.626356, "longitude": -77.092204, "land_fingerprint": 47, "water_distance_m": 27.2, "road_distance_m": 36.9, "slope_pct": 20.365, "floodplain_fraction": 1.0, "wetland_fraction": 0.0099, "nearest_water_feature": "Keuka Lk", "nearest_road_name": "W Lake Rd", "explanation": "strong water access, good road access"}, {"county": "Yates", "candidate_rank": 3, "latitude": 42.507268, "longitude": -76.962846, "land_fingerprint": 47, "water_distance_m": 44.6, "road_distance_m": 43.3, "slope_pct": 35.353, "floodplain_fraction": 1.0, "wetland_fraction": 0.02, "nearest_water_feature": "Big Strm", "nearest_road_name": "Dundee Glenora Rd", "explanation": "strong water access, good road access, hydrologic signal without extreme wetland coverage"}];
+      const countyFilter = document.getElementById("county-filter");
+      const scoreFilter = document.getElementById("score-filter");
+      const scoreReadout = document.getElementById("score-readout");
+      const searchFilter = document.getElementById("search-filter");
+      const candidateGrid = document.getElementById("candidate-grid");
+      const resultCount = document.getElementById("result-count");
+
+      counties.forEach((county) => {
+        const option = document.createElement("option");
+        option.value = county;
+        option.textContent = county;
+        countyFilter.appendChild(option);
+      });
+
+      function cardMarkup(row) {
+        const floodplainPct = (row.floodplain_fraction * 100).toFixed(1);
+        const wetlandPct = (row.wetland_fraction * 100).toFixed(1);
+        return `
+          <article class="candidate-card" data-county="${row.county}" data-score="${row.land_fingerprint}">
+            <div class="card-head">
+              <p class="eyebrow">${row.county} candidate ${row.candidate_rank}</p>
+              <div class="score-pill">${row.land_fingerprint}</div>
+            </div>
+            <h3>${row.nearest_water_feature}</h3>
+            <p class="coordinates">${row.latitude.toFixed(5)}, ${row.longitude.toFixed(5)}</p>
+            <p class="explanation">${row.explanation}</p>
+            <dl class="metrics">
+              <div><dt>Water</dt><dd>${row.water_distance_m.toFixed(1)} m</dd></div>
+              <div><dt>Road</dt><dd>${row.road_distance_m.toFixed(1)} m</dd></div>
+              <div><dt>Slope</dt><dd>${row.slope_pct.toFixed(3)}%</dd></div>
+              <div><dt>Floodplain</dt><dd>${floodplainPct}%</dd></div>
+              <div><dt>Wetlands</dt><dd>${wetlandPct}%</dd></div>
+              <div><dt>Road name</dt><dd>${row.nearest_road_name}</dd></div>
+            </dl>
+          </article>`;
+      }
+
+      function renderCards() {
+        const county = countyFilter.value;
+        const minScore = Number(scoreFilter.value);
+        const search = searchFilter.value.trim().toLowerCase();
+        scoreReadout.textContent = `${minScore}+`;
+
+        const visible = rows.filter((row) => {
+          const countyOk = county === "all" || row.county === county;
+          const scoreOk = row.land_fingerprint >= minScore;
+          const searchOk = !search ||
+            row.nearest_water_feature.toLowerCase().includes(search) ||
+            row.nearest_road_name.toLowerCase().includes(search) ||
+            row.explanation.toLowerCase().includes(search);
+          return countyOk && scoreOk && searchOk;
+        });
+
+        candidateGrid.innerHTML = visible.map(cardMarkup).join("");
+        resultCount.textContent = `${visible.length} candidates visible`;
+      }
+
+      countyFilter.addEventListener("change", renderCards);
+      scoreFilter.addEventListener("input", renderCards);
+      searchFilter.addEventListener("input", renderCards);
+      renderCards();
+    </script>
+  </body>
+</html>
